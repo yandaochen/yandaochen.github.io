@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A student portfolio showcasing projects, skills, and ways to get in touch.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Your Name — Student Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Back to top">YN<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> STUDENT · BUILDER · CURIOUS MIND</p>
+        <h1 id="hero-title">Hello, I’m<br><span class="accent">Your Name.</span></h1>
+        <p class="hero-intro">I’m a student exploring technology, design, and the ideas that make everyday life better. This is a little corner of the web where I share what I’m learning and making.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sun"></div><div class="art-card"><span>LEARNING<br>BY MAKING</span><b>✳</b></div>
+        <span class="art-note note-one">curiosity first</span><span class="art-note note-two">based in [Your City]</span>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO DISCOVER</span><span class="scroll-line"></span><span>01 / 04</span></div>
+    </section>
+
+    <section id="about" class="about section-pad">
+      <div class="page-width two-column">
+        <div><p class="eyebrow">01 — A LITTLE INTRO</p><h2>Learning today.<br><span class="serif">Building for tomorrow.</span></h2></div>
+        <div class="about-text">
+          <p class="lead">I’m currently studying <strong>[Your Program or Major]</strong> at <strong>[Your School]</strong>.</p>
+          <p>I enjoy turning new ideas into practical projects and learning how technology works along the way. Recently, I’ve been focused on [topic you’re learning], and I’m always glad to meet people who like sharing ideas and making things.</p>
+          <a class="text-link" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work section-pad page-width">
+      <div class="section-heading"><div><p class="eyebrow">02 — THINGS I’VE MADE</p><h2>Selected projects</h2></div><p>A few small steps, with plenty more ahead.</p></div>
+      <div class="project-grid">
+        <article class="project-card project-one"><div class="project-visual visual-one"><span class="visual-label">PROJECT 01</span><span class="visual-shape shape-one"></span><span class="visual-shape shape-two"></span><span class="visual-word">PLAN<br>BETTER</span></div><div class="project-meta"><div><p class="project-type">WEB · PERSONAL</p><h3>[Project One Name]</h3><p class="project-description">A short description of what you made, why you made it, and what you learned.</p></div><a class="round-link" href="#contact" aria-label="Ask me about project one">↗</a></div></article>
+        <article class="project-card project-two"><div class="project-visual visual-two"><span class="visual-label">PROJECT 02</span><div class="mini-window"><div class="window-dots">● ● ●</div><div class="window-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>YOUR IDEA, VISUALIZED</span></div></div><div class="project-meta"><div><p class="project-type">DATA · COURSEWORK</p><h3>[Project Two Name]</h3><p class="project-description">Share a class assignment, experiment, or useful tool you built with others.</p></div><a class="round-link" href="#contact" aria-label="Ask me about project two">↗</a></div></article>
+      </div>
+      <p class="project-tip">Tip: Replace these sample cards with your real projects and add links to their demos or source code.</p>
+    </section>
+
+    <section id="skills" class="skills section-pad">
+      <div class="page-width skills-layout"><div><p class="eyebrow">03 — WHAT I’M LEARNING</p><h2>Tools &amp; interests</h2><p class="skills-intro">A growing toolkit. I’m always open to learning something new.</p></div><div class="skill-list"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Python</span><span>Git &amp; GitHub</span><span>Problem solving</span><span>[Add a skill]</span></div></div>
+    </section>
+
+    <section id="contact" class="contact section-pad page-width">
+      <p class="eyebrow">04 — LET’S CONNECT</p><h2>Have an idea?<br><span class="serif">Let’s talk.</span></h2><p class="contact-copy">Questions about a project, a shared interest, or just want to say hi? Send me a note.</p>
+      <div class="contact-links"><a class="button button-light" href="mailto:your.email@example.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><a href="https://github.com/your-username" data-github-link target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+      <footer class="site-footer"><a class="brand brand-light" href="#top">YN<span>.</span></a><span>Made with curiosity · <span data-year></span></span><a href="#top">Back to top ↑</a></footer>
+    </section>
+  </main>
+</body>
+</html>
