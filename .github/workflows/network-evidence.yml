@@ -20,11 +20,13 @@ jobs:
           DEBIAN_FRONTEND: noninteractive
         run: |
           sudo apt-get update -qq
-          sudo -E apt-get install -y tshark dnsutils traceroute
+          sudo -E apt-get install -y tshark wireshark dnsutils traceroute xvfb xterm x11-apps x11-utils imagemagick
           python -m pip install playwright
           python -m playwright install --with-deps chromium
       - name: Measure the actual published site
         run: python .coursework-tools/network_evidence.py
+      - name: Capture actual command and Wireshark application windows
+        run: python .coursework-tools/gui_evidence.py --capture .coursework-evidence/${{ github.run_id }}/website.pcapng --output .coursework-evidence/${{ github.run_id }}
       - name: Save available evidence in this repository
         if: always()
         run: |
