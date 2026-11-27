@@ -1,0 +1,46 @@
+name: Website network evidence
+on:
+  push:
+    branches: [main]
+    paths: [index.html, styles.css, script.js, .github/workflows/network-evidence.yml, .coursework-tools/**]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  network:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install official measurement tools
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update -qq
+          sudo -E apt-get install -y tshark dnsutils traceroute
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Measure the actual published site
+        run: python .coursework-tools/network_evidence.py
+      - name: Save available evidence in this repository
+        if: always()
+        run: |
+          if [ -d .coursework-evidence ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add .coursework-evidence
+            if ! git diff --cached --quiet; then
+              git commit -m "Record measured website evidence for run $GITHUB_RUN_ID [skip ci]"
+              git push origin HEAD:main
+            fi
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-network-evidence
+          path: .coursework-evidence/
+          include-hidden-files: true
+          retention-days: 7
