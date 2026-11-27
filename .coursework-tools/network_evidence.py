@@ -14,7 +14,9 @@ from pathlib import Path
 import platform
 import re
 import socket
+import shutil
 import subprocess
+import tempfile
 import time
 from urllib.parse import urlsplit
 
@@ -53,7 +55,8 @@ def main():
     context['resolved_addresses']=addresses
     hosts=' or '.join('host '+value for value in addresses)
     capture_filter='port 53 or (('+hosts+') and (tcp port 443 or udp port 443 or icmp or icmp6))'
-    capture_path=OUT/'website.pcapng'
+    # dumpcap can drop privileges; use an absolute world-searchable temp parent.
+    capture_path=Path(tempfile.gettempdir())/('cw1-website-'+os.environ.get('GITHUB_RUN_ID','manual')+'.pcapng')
     capture_log=(OUT/'capture.log').open('w',encoding='utf-8')
     capture=subprocess.Popen(['sudo','dumpcap','-q','-i','any','-f',capture_filter,
                   '-a','duration:60','-w',str(capture_path)],stdout=capture_log,stderr=subprocess.STDOUT)
@@ -102,6 +105,10 @@ def main():
             capture.wait(timeout=10)
         capture_log.close()
         subprocess.run(['sudo','chmod','a+r',str(capture_path)],check=False)
+        if capture_path.exists():
+            shutil.copyfile(capture_path,OUT/'website.pcapng')
+    if capture.returncode!=0 or not capture_path.exists():
+        raise RuntimeError('Packet capture failed; inspect capture.log')
     fields=['frame.number','frame.time_relative','frame.len','ip.src','ip.dst',
             '_ws.col.Protocol','dns.qry.name','tcp.srcport','tcp.dstport','tls.handshake.type']
     command=['tshark','-r',str(capture_path),'-T','fields','-E','header=y','-E','separator=,','-E','quote=d']
@@ -110,6 +117,8 @@ def main():
     packets=run('packets',command,30)
     (OUT/'packets.csv').write_text(packets['stdout'],encoding='utf-8')
     packet_rows=list(csv.DictReader(io.StringIO(packets['stdout'])))
+    if packets['returncode']!=0 or not packet_rows:
+        raise RuntimeError('No valid captured packets; inspect packets.txt')
     protocols={}
     for row in packet_rows:
         name=row.get('_ws.col.Protocol','')
