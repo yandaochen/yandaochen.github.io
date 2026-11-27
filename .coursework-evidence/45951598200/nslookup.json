@@ -1,0 +1,10 @@
+{
+  "command": [
+    "nslookup",
+    "yandaochen.github.io"
+  ],
+  "returncode": 0,
+  "stdout": "Server:\t\t127.0.0.53\nAddress:\t127.0.0.53#53\n\nNon-authoritative answer:\nName:\tyandaochen.github.io\nAddress: 185.199.111.153\nName:\tyandaochen.github.io\nAddress: 185.199.108.153\nName:\tyandaochen.github.io\nAddress: 185.199.109.153\nName:\tyandaochen.github.io\nAddress: 185.199.110.153\nName:\tyandaochen.github.io\nAddress: 2606:50c0:8000::153\nName:\tyandaochen.github.io\nAddress: 2606:50c0:8002::153\nName:\tyandaochen.github.io\nAddress: 2606:50c0:8003::153\nName:\tyandaochen.github.io\nAddress: 2606:50c0:8001::153\n\n",
+  "stderr": "",
+  "seconds": 0.08961983400001827
+}
