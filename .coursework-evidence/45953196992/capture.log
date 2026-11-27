@@ -1,0 +1,4 @@
+Capturing on 'any'
+File: /tmp/cw1-website-45953196992.pcapng
+Packets captured: 254
+Packets received/dropped on interface 'any': 254/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

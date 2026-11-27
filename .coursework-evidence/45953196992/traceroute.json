@@ -1,0 +1,17 @@
+{
+  "command": [
+    "traceroute",
+    "-n",
+    "-m",
+    "12",
+    "-q",
+    "1",
+    "-w",
+    "0.5",
+    "yandaochen.github.io"
+  ],
+  "returncode": 0,
+  "stdout": "traceroute to yandaochen.github.io (185.199.110.153), 12 hops max, 60 byte packets\n 1  *\n 2  *\n 3  *\n 4  *\n 5  *\n 6  *\n 7  *\n 8  *\n 9  *\n10  *\n11  *\n12  *\n",
+  "stderr": "",
+  "seconds": 0.5028953149999325
+}

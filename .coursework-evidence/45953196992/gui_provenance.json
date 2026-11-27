@@ -1,0 +1,10 @@
+{
+  "host": "GitHub-hosted Ubuntu runner, fresh Xvfb desktop",
+  "screenshots": [
+    "network_commands.png",
+    "wireshark_packets.png"
+  ],
+  "source_capture": ".coursework-evidence/45953196992/website.pcapng",
+  "method": "xwd screenshot of actual xterm/Wireshark application windows",
+  "rendered_log_mockups": false
+}
