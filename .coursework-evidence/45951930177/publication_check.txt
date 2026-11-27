@@ -1,0 +1,56 @@
+$ curl --fail --silent --show-error https://yandaochen.github.io/
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A computing student's portfolio of networking and distributed computing projects.">
+  <meta name="cw1-build" content="cw1-20261127">
+  <title>yandaochen | Networks and Distributed Systems</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="container masthead">
+    <a class="brand" href="#home" aria-label="Portfolio home"><span class="monogram">YC</span> yandaochen</a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#notes">Notes</a></nav>
+  </header>
+  <main id="main">
+    <section id="home" class="container hero">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> A COMPUTING PORTFOLIO</p>
+        <h1>Networks, data &amp;<br><span>distributed systems.</span></h1>
+        <p class="intro">I am studying how computers communicate and how data moves from individual messages to useful results. This portfolio brings together my CSI205TC coursework projects.</p>
+        <div class="actions"><a class="button" href="#projects">Explore the projects <span aria-hidden="true">↗</span></a><a class="quiet" href="#about">A little about me <span aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="visual" aria-label="Illustration of messages flowing between computers" role="img">
+        <span class="visual-label">A SMALL SYSTEM, CONNECTED.</span>
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <path class="connection" d="M78 152 C130 152 120 65 201 65 S270 152 322 152 M78 152 C130 152 120 238 201 238 S270 152 322 152 M78 152 H322"/>
+          <circle cx="201" cy="65" r="21" class="node small"/><circle cx="201" cy="238" r="21" class="node small"/>
+          <rect x="40" y="114" width="76" height="76" rx="18" class="node"/><rect x="284" y="114" width="76" height="76" rx="18" class="node"/>
+          <path d="M63 143 h30 m-30 10 h22 m-22 10 h30 M307 143 h30 m-30 10 h22 m-22 10 h30" class="detail"/>
+          <circle cx="167" cy="152" r="7" class="packet"/><circle cx="243" cy="84" r="6" class="packet pale"/><circle cx="151" cy="222" r="6" class="packet pale"/>
+        </svg>
+        <div class="visual-footer"><span>01 / CONNECT</span><span>02 / COMPUTE</span><span>03 / UNDERSTAND</span></div>
+      </div>
+    </section>
+    <section id="about" class="about-band">
+      <div class="container about-grid"><p class="eyebrow">ABOUT ME</p><div><h2>Learning by building.</h2><p>My current focus is networking and distributed computing: socket programming, the MapReduce model, Apache Hadoop, and Apache Spark. I use small, reproducible experiments to connect theory with implementation.</p></div><div class="tags"><span>Python</span><span>TCP / UDP</span><span>MapReduce</span><span>Spark MLlib</span></div></div>
+    </section>
+    <section id="projects" class="container projects">
+      <div class="section-top"><div><p class="eyebrow">COURSEWORK / CSI205TC</p><h2>Five questions. One connected theme.</h2></div><p>From moving frames across a socket<br>to learning patterns from data.</p></div>
+      <div class="cards">
+        <article class="card"><p class="number">01 <span>NETWORKING</span></p><h3>Streaming over sockets</h3><p>Compare framed TCP video with chunked UDP, track frame delivery, and inspect packet behaviour.</p><span class="card-tag">Python · Socket programming</span></article>
+        <article class="card"><p class="number">02 <span>THE WEB</span></p><h3>A webpage on the network</h3><p>Build a personal site and investigate DNS, latency, routing, and the protocols behind a page load.</p><span class="card-tag">HTML · CSS · Network analysis</span></article>
+        <article class="card"><p class="number">03 <span>FOUNDATIONS</span></p><h3>Map, shuffle, reduce</h3><p>Implement word counting in standard Python with visible intermediate pairs and grouped values.</p><span class="card-tag">Python · MapReduce</span></article>
+        <article class="card"><p class="number">04 <span>DISTRIBUTED DATA</span></p><h3>Two engines, one corpus</h3><p>Use identical input and token rules to compare Hadoop Streaming with Spark RDD word counting.</p><span class="card-tag">Hadoop · Apache Spark</span></article>
+        <article class="card"><p class="number">05 <span>MACHINE LEARNING</span></p><h3>From features to predictions</h3><p>Prepare Iris measurements, train a Spark MLlib classifier, and evaluate predictions on held-out data.</p><span class="card-tag">MLlib · Classification</span></article>
+      </div>
+    </section>
+    <section id="notes" class="container notes"><p class="eyebrow">A NOTE ON THIS SITE</p><h2>Small by design.</h2><p>This page uses local assets, semantic HTML, responsive CSS, and a small JavaScript enhancement. It needs no external fonts or libraries, so its network requests are straightforward to inspect.</p><a href="#home" class="quiet">Back to the top <span aria-hidden="true">↑</span></a></section>
+  </main>
+  <footer class="container"><a href="https://github.com/yandaochen">yandaochen / GitHub</a><span>Built with curiosity. <span id="year">2026</span></span></footer>
+</body>
+</html>

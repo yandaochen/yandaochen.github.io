@@ -1,0 +1,22 @@
+$ nslookup yandaochen.github.io
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	yandaochen.github.io
+Address: 185.199.109.153
+Name:	yandaochen.github.io
+Address: 185.199.108.153
+Name:	yandaochen.github.io
+Address: 185.199.110.153
+Name:	yandaochen.github.io
+Address: 185.199.111.153
+Name:	yandaochen.github.io
+Address: 2606:50c0:8002::153
+Name:	yandaochen.github.io
+Address: 2606:50c0:8003::153
+Name:	yandaochen.github.io
+Address: 2606:50c0:8000::153
+Name:	yandaochen.github.io
+Address: 2606:50c0:8001::153
+
